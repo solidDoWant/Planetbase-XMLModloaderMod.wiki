@@ -1,0 +1,8 @@
+## Creating a new mod
+Creating a new mod is fairly simple, as long as the XML is syntactically correct. All mod files, no matter the deserializer version (more on this later), are required to have a <Mod SchemaVersion="VERSION" ModName="MOD NAME" InternalName="CLASSNAME"> as the root tag. The SchemaVersion attribute determines the format of the rest of the mod file. The modloader is designed to be backwards compatable across all XML mod version (meaning even if the mod, framework, or planetbase updates, your mod will still work).
+
+## Version 2.0 Deserializer
+As with all deserializer versions, refer to the XSD for proper formatting. If your mod does not pass XSD validation (checked at launch), your mod will not be loaded. [The version 2.0 XSD is accessible here](https://github.com/solidDoWant/Planetbase-XMLModloaderMod/blob/master/assets/schemas/Version2.xsd). [Click here for an example mod](https://hastebin.com/onasifetib.xml) (this is what I tested the modloader against). 
+
+## Assets
+As with normal mods, XML mods will auto-load textures, objects, and translation files. The only difference is the assets go in the Planetbase\XML Modloader\<MOD NAME> folder. (Planetbase\XML Modloader\XML Test Mod\assets\png\sphere.png for example). All strings (technologies, building names, tooltips, etc) are auto translated if a translation is found, using the name attribute/similar in the XML file.
